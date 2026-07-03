@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Reality Chemistry Laboratory — Internship Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Internship Documentation · Team Record</div>
+    <h1 class="title">Virtual Reality<br><em>Chemistry Laboratory</em></h1>
+    <p class="lede">A Unity-based educational VR application letting students run chemistry experiments — flame tests, pH indicators, titrations, liquid transfer — without real chemicals or equipment. Click any team member below to open their individual contributions and the challenges they solved.</p>
+
+    <div class="brief">
+      <div class="brief-label">Where it started — original internship brief</div>
+      <p>The project was scoped as a four-week internship build: a 3D virtual lab room with grabbable equipment (beakers, flasks, test tubes, a Bunsen burner), chemical reactions with visible colour change, bubbles and heat, a safety-gear prompt system, a floating in-world lab notebook for step-by-step guidance, and audio/particle feedback throughout — targeting Unity 2022 LTS, the XR Interaction Toolkit and Meta Quest 2/3. The team sections below show how that brief was carried out and extended.</p>
+    </div>
+    <div class="meta-row">
+      <span><b>Engine</b> Unity 6</span>
+      <span><b>Language</b> C#</span>
+      <span><b>Framework</b> XR Interaction Toolkit · OpenXR</span>
+      <span><b>Pipeline</b> URP</span>
+      <span><b>Team size</b> 4 interns</span>
+    </div>
+    <div class="flask-row">
+      <a class="flask-chip" href="https://drive.google.com/file/d/1LvpLkoM7hVo37eiwDDffh52SkhOlOf02/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--flame-o)"><span class="dot" style="background:var(--flame-o); box-shadow:0 0 8px 1px var(--flame-o)"></span>Flame Test<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/1lyrkWQRUSjmEI6NiHTTat9STxCx3mNQB/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--react-teal)"><span class="dot" style="background:var(--react-teal); box-shadow:0 0 8px 1px var(--react-teal)"></span>pH Testing<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/132JyHqENj9gmqzJTZKp34MEQpYzILD0D/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--react-rose)"><span class="dot" style="background:var(--react-rose); box-shadow:0 0 8px 1px var(--react-rose)"></span>Red Cabbage Indicator<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/13brzIBywt_YDX968H3os5bmXwdy1W5RH/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--react-violet)"><span class="dot" style="background:var(--react-violet); box-shadow:0 0 8px 1px var(--react-violet)"></span>Acid–Base Titration<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/1uVB1_fMdrGDooX_rYNIwyGNejPkf3f4Q/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:#a9c9b8"><span class="dot" style="background:#a9c9b8; box-shadow:0 0 6px 1px rgba(169,201,184,0.6)"></span>Liquid &amp; Glass Shaders<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/1V8uYVvlQGMxLyAocp5j6R5nA6lMP4Knh/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--flame-y)"><span class="dot" style="background:var(--flame-y); box-shadow:0 0 8px 1px var(--flame-y)"></span>Lab Walkthrough<span class="arrow">↗</span></a>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2>The Team</h2>
+    <div class="rule"></div>
+  </div>
+  <p class="section-intro">Four contributors, four focus areas — interaction &amp; experiment logic, immersive apparatus design, shader-based liquid rendering, and particle-driven visual effects. Select a tile to expand.</p>
+
+  <div class="tiles" id="tiles"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
