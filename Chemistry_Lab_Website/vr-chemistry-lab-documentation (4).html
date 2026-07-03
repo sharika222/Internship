@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Reality Chemistry Laboratory — Internship Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0c1512;
+    --bg-panel: #121f1a;
+    --bg-panel-2: #16241e;
+    --line: #24382f;
+    --line-soft: #1c2c25;
+    --ink: #f5fbf6;
+    --ink-dim: #bcd6c9;
+    --ink-faint: #7ea390;
+    --flame-o: #ff8a3d;
+    --flame-y: #ffe066;
+    --react-teal: #2af0d0;
+    --react-violet: #c6a6ff;
+    --react-rose: #ff6f9c;
+    --radius: 3px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(255,138,61,0.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(42,240,208,0.13), transparent 60%),
+      radial-gradient(ellipse 800px 600px at 50% 120%, rgba(198,166,255,0.08), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px 120px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 40px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--react-teal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--flame-o);
+    box-shadow:0 0 14px 3px rgba(255,138,61,0.85);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1; transform:scale(1);}
+    50%{opacity:0.5; transform:scale(0.7);}
+  }
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(34px, 5.5vw, 58px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    margin:0 0 18px;
+    max-width:820px;
+  }
+  h1.title em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--react-teal);
+  }
+  .lede{
+    color:var(--ink-dim);
+    font-size:17px;
+    line-height:1.65;
+    max-width:640px;
+    margin:0 0 34px;
+  }
+
+  /* ---------- PROJECT BRIEF (from initial internship doc) ---------- */
+  .brief{
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    border-radius:var(--radius);
+    padding:22px 24px 20px;
+    max-width:760px;
+    margin:0 0 34px;
+  }
+  .brief-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--flame-o);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:12px;
+  }
+  .brief-label::before{ content:""; width:12px; height:1px; background:var(--flame-o); }
+  .brief p{
+    font-size:14.5px; line-height:1.7; color:var(--ink-dim);
+    margin:0 0 16px;
+  }
+  .brief-milestones{
+    display:flex; gap:10px; flex-wrap:wrap;
+    border-top:1px solid var(--line-soft); padding-top:14px;
+  }
+  .brief-ms{
+    flex:1; min-width:140px;
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .brief-ms .tag{ font-size:10px; color:var(--react-teal); letter-spacing:.06em; }
+  .brief-ms .name{ font-size:12px; color:var(--ink-dim); margin-top:3px; line-height:1.4; }
+
+  .meta-row{
+    display:flex; flex-wrap:wrap; gap:10px 34px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+  .meta-row span b{color:var(--ink-dim); font-weight:500;}
+
+  /* ---------- STACK / FLASK VISUAL ---------- */
+  .flask-row{
+    display:flex; gap:10px; margin-top:38px; flex-wrap:wrap;
+  }
+  .flask-chip{
+    display:flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; color:var(--ink-faint);
+    border:1px solid var(--line); border-radius:20px;
+    padding:6px 13px 6px 10px;
+    background:var(--bg-panel);
+    text-decoration:none;
+  }
+  a.flask-chip{
+    cursor:pointer;
+    transition:border-color .2s ease, color .2s ease, transform .15s ease;
+  }
+  a.flask-chip:hover{
+    color:var(--ink);
+    transform:translateY(-1px);
+    border-color:var(--hover-c, var(--line));
+  }
+  a.flask-chip .arrow{
+    opacity:0; transform:translateX(-3px);
+    transition:opacity .2s ease, transform .2s ease;
+    font-size:11px;
+  }
+  a.flask-chip:hover .arrow{ opacity:1; transform:translateX(0); }
+  .flask-chip .dot{width:7px;height:7px;border-radius:50%; box-shadow:0 0 8px 1px currentColor;}
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin:64px 0 26px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--flame-o);
+    letter-spacing:0.1em;
+  }
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:500; font-size:26px; margin:0;
+    letter-spacing:-0.01em;
+  }
+  .section-head .rule{
+    flex:1; height:1px; background:var(--line);
+    margin-left:6px;
+  }
+  .section-intro{
+    color:var(--ink-dim); font-size:15px; line-height:1.7; max-width:680px;
+    margin:-10px 0 30px;
+  }
+
+  /* ---------- ELEMENT TILES (team) ---------- */
+  .tiles{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;
+  }
+  @media(max-width:760px){ .tiles{grid-template-columns:repeat(2,1fr);} }
+
+  .tile{
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    border-radius:var(--radius);
+    padding:16px 14px 14px;
+    cursor:pointer;
+    position:relative;
+    text-align:left;
+    transition:border-color .25s ease, background .25s ease, transform .18s ease;
+    font-family:inherit;
+    color:var(--ink);
+  }
+  .tile:hover{ transform:translateY(-2px); border-color:var(--line-hover, #3a5a4a); }
+  .tile .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--ink-faint);
+  }
+  .tile .sym{
+    font-family:'Fraunces', serif;
+    font-size:38px; font-weight:600;
+    line-height:1; margin:8px 0 10px;
+  }
+  .tile .full-name{
+    font-size:13.5px; color:var(--ink-dim);
+    line-height:1.35;
+  }
+  .tile .track{
+    margin-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-faint);
+  }
+  .tile[data-open="true"]{
+    background:var(--bg-panel-2);
+  }
+  .tile .plus{
+    position:absolute; top:14px; right:14px;
+    width:20px; height:20px;
+    border:1px solid var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; color:var(--ink-faint);
+    transition:transform .3s ease;
+  }
+  .tile[data-open="true"] .plus{ transform:rotate(45deg); }
+
+  .tile.c-jiten{ border-top:2px solid var(--flame-o); }
+  .tile.c-jiten .sym{ color:var(--flame-o); text-shadow:0 0 18px rgba(255,138,61,0.45); }
+  .tile.c-jiten:hover{ box-shadow:0 6px 26px -8px rgba(255,138,61,0.35); }
+  .tile.c-abhiram{ border-top:2px solid var(--react-rose); }
+  .tile.c-abhiram .sym{ color:var(--react-rose); text-shadow:0 0 18px rgba(255,111,156,0.45); }
+  .tile.c-abhiram:hover{ box-shadow:0 6px 26px -8px rgba(255,111,156,0.35); }
+  .tile.c-satwika{ border-top:2px solid var(--react-teal); }
+  .tile.c-satwika .sym{ color:var(--react-teal); text-shadow:0 0 18px rgba(42,240,208,0.45); }
+  .tile.c-satwika:hover{ box-shadow:0 6px 26px -8px rgba(42,240,208,0.35); }
+  .tile.c-sharika{ border-top:2px solid var(--react-violet); }
+  .tile.c-sharika .sym{ color:var(--react-violet); text-shadow:0 0 18px rgba(198,166,255,0.45); }
+  .tile.c-sharika:hover{ box-shadow:0 6px 26px -8px rgba(198,166,255,0.35); }
+
+  /* ---------- DETAIL PANEL ---------- */
+  .panel{
+    max-height:0; overflow:hidden;
+    transition:max-height .5s cubic-bezier(.5,0,.15,1);
+    grid-column:1/-1;
+  }
+  .panel-inner{
+    border:1px solid var(--line);
+    border-top:none;
+    background:var(--bg-panel-2);
+    padding:30px 30px 8px;
+    margin-top:-14px;
+  }
+  .panel-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:18px;
+    padding-bottom:22px; margin-bottom:24px;
+    border-bottom:1px solid var(--line);
+  }
+  .panel-head h3{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:26px; margin:0 0 6px;
+  }
+  .panel-head .role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--ink-faint);
+  }
+  .stack-badges{ display:flex; flex-wrap:wrap; gap:7px; max-width:360px; }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; color:var(--ink);
+    border:1px solid var(--badge-c, var(--line));
+    background:color-mix(in srgb, var(--badge-c, var(--line)) 14%, transparent);
+    padding:4px 9px; border-radius:20px;
+  }
+
+  .stat-strip{
+    display:flex; gap:28px; flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .stat-strip .stat{
+    display:flex; flex-direction:column; gap:3px;
+  }
+  .stat-strip .stat .v{
+    font-family:'Fraunces', serif; font-weight:600; font-size:22px;
+  }
+  .stat-strip .stat .l{
+    font-family:'IBM Plex Mono', monospace; font-size:10px;
+    text-transform:uppercase; letter-spacing:.08em; color:var(--ink-faint);
+  }
+
+  .cols{
+    display:grid; grid-template-columns:1fr 1fr; gap:36px;
+    padding-bottom:28px;
+  }
+  @media(max-width:760px){ .cols{grid-template-columns:1fr;} }
+
+  .col h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+    margin:0 0 16px; display:flex; align-items:center; gap:8px;
+  }
+  .col.work h4{ color:var(--react-teal); }
+  .col.chal h4{ color:var(--flame-o); }
+  .col h4::before{ content:""; width:14px; height:1px; background:currentColor; }
+
+  .work-item, .chal-item{
+    margin-bottom:16px; padding-left:16px; position:relative;
+    font-size:14px; line-height:1.6; color:var(--ink-dim);
+  }
+  .work-item::before{
+    content:""; position:absolute; left:0; top:8px;
+    width:5px; height:5px; border-radius:50%; background:var(--work-c, var(--react-teal));
+  }
+  .chal-item::before{
+    content:""; position:absolute; left:0; top:8px;
+    width:5px; height:5px; border-radius:1px; background:var(--flame-o);
+    transform:rotate(45deg);
+  }
+  .work-item b, .chal-item b{ color:var(--ink); font-weight:600; }
+  .chal-item .sol{
+    display:block; margin-top:5px; color:var(--ink-faint); font-size:13px;
+  }
+  .chal-item .sol b{ color:var(--react-teal); font-weight:500; font-size:12px; text-transform:uppercase; letter-spacing:.04em;}
+
+  .quote-line{
+    font-family:'Fraunces', serif; font-style:italic; font-size:15.5px;
+    color:var(--ink-dim); border-left:2px solid var(--line);
+    padding:2px 0 2px 16px; margin:0 0 26px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:80px; padding-top:26px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint);
+  }
+
+  ::selection{ background:rgba(79,216,196,0.3); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Internship Documentation · Team Record</div>
+    <h1 class="title">Virtual Reality<br><em>Chemistry Laboratory</em></h1>
+    <p class="lede">A Unity-based educational VR application letting students run chemistry experiments — flame tests, pH indicators, titrations, liquid transfer — without real chemicals or equipment. Click any team member below to open their individual contributions and the challenges they solved.</p>
+
+    <div class="brief">
+      <div class="brief-label">Where it started — original internship brief</div>
+      <p>The project was scoped as a four-week internship build: a 3D virtual lab room with grabbable equipment (beakers, flasks, test tubes, a Bunsen burner), chemical reactions with visible colour change, bubbles and heat, a safety-gear prompt system, a floating in-world lab notebook for step-by-step guidance, and audio/particle feedback throughout — targeting Unity 2022 LTS, the XR Interaction Toolkit and Meta Quest 2/3. The team sections below show how that brief was carried out and extended.</p>
+    </div>
+    <div class="meta-row">
+      <span><b>Engine</b> Unity 6</span>
+      <span><b>Language</b> C#</span>
+      <span><b>Framework</b> XR Interaction Toolkit · OpenXR</span>
+      <span><b>Pipeline</b> URP</span>
+      <span><b>Team size</b> 4 interns</span>
+    </div>
+    <div class="flask-row">
+      <a class="flask-chip" href="https://drive.google.com/file/d/1LvpLkoM7hVo37eiwDDffh52SkhOlOf02/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--flame-o)"><span class="dot" style="background:var(--flame-o); box-shadow:0 0 8px 1px var(--flame-o)"></span>Flame Test<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/1lyrkWQRUSjmEI6NiHTTat9STxCx3mNQB/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--react-teal)"><span class="dot" style="background:var(--react-teal); box-shadow:0 0 8px 1px var(--react-teal)"></span>pH Testing<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/132JyHqENj9gmqzJTZKp34MEQpYzILD0D/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--react-rose)"><span class="dot" style="background:var(--react-rose); box-shadow:0 0 8px 1px var(--react-rose)"></span>Red Cabbage Indicator<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/13brzIBywt_YDX968H3os5bmXwdy1W5RH/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--react-violet)"><span class="dot" style="background:var(--react-violet); box-shadow:0 0 8px 1px var(--react-violet)"></span>Acid–Base Titration<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/1uVB1_fMdrGDooX_rYNIwyGNejPkf3f4Q/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:#a9c9b8"><span class="dot" style="background:#a9c9b8; box-shadow:0 0 6px 1px rgba(169,201,184,0.6)"></span>Liquid &amp; Glass Shaders<span class="arrow">↗</span></a>
+      <a class="flask-chip" href="https://drive.google.com/file/d/1V8uYVvlQGMxLyAocp5j6R5nA6lMP4Knh/view?usp=sharing" target="_blank" rel="noopener" style="--hover-c:var(--flame-y)"><span class="dot" style="background:var(--flame-y); box-shadow:0 0 8px 1px var(--flame-y)"></span>Lab Walkthrough<span class="arrow">↗</span></a>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h2>The Team</h2>
+    <div class="rule"></div>
+  </div>
+  <p class="section-intro">Four contributors, four focus areas — interaction &amp; experiment logic, immersive apparatus design, shader-based liquid rendering, and particle-driven visual effects. Select a tile to expand.</p>
+
+  <div class="tiles" id="tiles"></div>
+
+</div>
+
+<script>
+const members = [
+  {
+    id: "jiten",
+    num: "01",
+    sym: "JA",
+    name: "Jiten Ashrith Peerubandi",
+    reg: "Regd. No. 2023001682",
+    role: "Experiment Logic & VR Interaction",
+    color: "c-jiten",
+    stack: ["Unity 6","C#","XR Toolkit","OpenXR","URP","Git/GitHub"],
+    stats: [ {v:"2", l:"Experiments Owned"}, {v:"8", l:"Challenges Resolved"}, {v:"4", l:"Solutions Compared"} ],
+    quote: "\u201cJoining a project already under development meant understanding the existing architecture before adding new functionality.\u201d",
+    work: [
+      { t:"Flame Test Experiment", d:"Owned the full workflow end to end — set up apparatus and interactions, implemented experiment logic, and managed progression from start to completion. Integrated the finished module into the existing Unity project and ran full workflow testing. (The flame particle effect itself was built by a teammate; Jiten's part was the experiment logic and integration.)" },
+      { t:"pH Testing Experiment — 4 solutions", d:"Built dip-and-observe pH testing across Sodium Hydroxide (NaOH), lemon juice, distilled water and dilute Hydrochloric Acid. Covers pickup of pH paper via VR interaction, dipping into the selected solution, colour-change reaction triggering, and a compare view across acidic / neutral / basic results. Architected so new chemicals and pH values can be added later without reworking the system." },
+      { t:"VR Interaction Improvements", d:"Reworked XR Grab Interactable setup and controller/object handling, reconfigured the XR Interaction Manager, and tightened grab-and-release behaviour across experiments to improve overall usability." },
+      { t:"Liquid Visualization Research", d:"Investigated six approaches — Shader Graph, fill shaders, fake liquid simulation, particle-based fluids, Obi Fluid, and mesh deformation — weighing performance against implementation complexity. Selected a shader-based solution for the current phase and documented particle-based simulation as future work." },
+      { t:"Chemical Reaction Visualization", d:"Designed the visual language for reactions: colour transitions, liquid-level changes, particle effects, smoke effects, reaction timing and general visual feedback cues." },
+      { t:"Project Integration", d:"Folded new experiment modules into the existing project while preserving compatibility with the XR Interaction Toolkit, URP, existing prefabs, scene hierarchy and overall project architecture." },
+      { t:"Version Control", d:"Used Git/GitHub throughout — pulling latest changes, resolving merge conflicts, recovering overwritten work, and keeping local and remote repositories consistent across the team." },
+      { t:"Experiment Integration", d:"Integrated new experiments into the existing project by connecting scripts, updating prefabs, configuring scene hierarchy, and ensuring compatibility with the existing architecture." },
+      { t:"Testing", d:"Performed testing across VR interactions, experiment workflows, chemical reactions, Unity version migration, object interactions, package compatibility, and overall project stability." }
+    ],
+    challenges: [
+      { p:"Flame Test implementation bugs", s:"Frequent NullReferenceExceptions and an editor that froze during testing; traced errors via the Unity Console, reassigned missing GameObject/component references in the Inspector, tested incrementally to isolate the freeze, and scripted the particle system's Start Color so each chemical produced a distinct flame colour." },
+      { p:"Unity 2022 → Unity 6 migration (round 1)", s:"Some particle systems and references didn't migrate cleanly, causing missing effects and broken components. Verified packages/dependencies, reconfigured affected particle systems, reassigned missing references, then re-tested every VR interaction and experiment." },
+      { p:"Git merge conflicts", s:"A pull from the main repo overwrote local work — the NaOH experiment implementation and scene changes disappeared and prefab references shifted. Learned branching strategy, used Git history to recover prior commits, and improved the team's merge workflow." },
+      { p:"XR Toolkit configuration issues", s:"Interaction stopped working after project changes. Reconfigured the XR Origin, verified the XR Interaction Manager, fixed input bindings and corrected component references." },
+      { p:"Cinemachine / URP compatibility", s:"Cinemachine-related dependencies broke VR functionality after removal. Investigated package dependencies, restored required components, and re-verified XR compatibility and camera setup." },
+      { p:"Realistic liquid simulation", s:"The existing shader only worked for one predefined flask shape and couldn't simulate pouring. Explored Shader Graph, mesh animation, particle systems, Obi Fluid and hybrid approaches, and kept the lightweight shader for VR performance." },
+      { p:"Integrating into a live collaborative codebase", s:"New features had to slot in without breaking existing functionality. Followed the existing architecture, tested each module independently, and validated scene compatibility." },
+      { p:"Unity 2022 → Unity 6 migration (round 2, deeper pass)", s:"A second, more thorough migration pass surfaced further missing particle/VFX assets and material issues. Compared before/after behaviour, re-verified dependencies, and reasserted the value of backups before major engine upgrades." }
+    ]
+  },
+  {
+    id: "abhiram",
+    num: "02",
+    sym: "AB",
+    name: "Abhiram",
+    reg: "Immersive Interaction Track",
+    role: "Apparatus & Experiment Design",
+    color: "c-abhiram",
+    stack: ["Unity","C#","Meta Quest","XR Toolkit","Blender","Visual Studio"],
+    stats: [ {v:"3", l:"Experiments Built"}, {v:"4", l:"Challenges Resolved"}, {v:"5", l:"Core Features"} ],
+    quote: "\u201cVR can significantly improve chemistry education by providing safe, interactive, accessible laboratory experiences.\u201d",
+    work: [
+      { t:"Flame Test", d:"Built the interactive flame test experiment for Meta Quest, covering apparatus setup and the interaction sequence a student follows to run the test." },
+      { t:"Red Cabbage Indicator Test", d:"Implemented the acid/base colour-change experiment using red cabbage indicator as the visual cue, letting users dip the indicator into different solutions and observe the resulting colour shift." },
+      { t:"Acid–Base Titration", d:"Simulated a controlled titration — gradual reagent addition, live colour/volume feedback, and endpoint detection — as the third and most involved experiment in the module." },
+      { t:"VR Interaction Layer", d:"Delivered the general-purpose VR interaction system used across all three experiments, so grab, pour and observe behaviours stayed consistent between them." },
+      { t:"Realistic Chemical Reactions", d:"Tuned reaction visuals (colour change, timing) so each experiment's outcome felt like a genuine chemical response rather than a scripted swap." },
+      { t:"Interactive Apparatus & Modelling", d:"Used Blender alongside Unity to prepare and adjust lab apparatus models for correct scale and grab points in VR." },
+      { t:"Instruction Boards & Completion Popups", d:"Built the in-scene instruction boards that guide a student through each experiment, plus the completion popups that confirm a successful run." }
+    ],
+    challenges: [
+      { p:"VR interaction implementation", s:"Iterated on Meta Quest controller mappings and XR Toolkit setup until grab-and-manipulate behaviour felt reliable across all three experiments." },
+      { p:"Trigger synchronization", s:"Interaction events were firing out of step with reaction and animation timing; realigned event ordering so visual feedback matched the action that caused it." },
+      { p:"Liquid transfer simulation", s:"Worked through the pouring and transfer behaviour needed for titration and cabbage-indicator dipping, balancing visual believability against performance." },
+      { p:"UI optimization", s:"Simplified the instruction boards and completion popups so they stayed readable and responsive without adding VR overhead." }
+    ]
+  },
+  {
+    id: "satwika",
+    num: "03",
+    sym: "SW",
+    name: "Satwika",
+    reg: "Rendering & Systems Track",
+    role: "Shader Graph & Liquid Simulation",
+    color: "c-satwika",
+    stack: ["Unity 6","Shader Graph","URP","C#","Visual Studio"],
+    stats: [ {v:"4", l:"Rendering Layers"}, {v:"5", l:"Modules Built"}, {v:"5", l:"Challenges Resolved"} ],
+    quote: "\u201cA modular VR chemistry lab demonstrating realistic interactions through optimized shader-based liquid simulation rather than expensive fluid physics.\u201d",
+    work: [
+      { t:"System Architecture", d:"Structured the whole application into four layers — Environment (lab assets), Interaction (player input), Rendering (Glass + Liquid shaders) and Simulation (fill amount, pouring, transfer) — so equipment stayed modular and reusable." },
+      { t:"Glass Shader", d:"Built a transparent URP Shader Graph combining a Fresnel effect, refraction approximation, alpha blending and configurable transparency. Exposed Base Color, Smoothness, Metallic, Transparency and Edge Highlight as Inspector properties so it could be reused across every piece of glassware, then iteratively debugged and optimized through testing on moving, scaling and interacting objects." },
+      { t:"Liquid Shader", d:"Built the core liquid shader around Fill Amount, Object Height and a Remap node — comparing world position against fill amount to decide which pixels render as liquid. The shader responds to object rotation so liquid keeps reading as horizontal, with adjustable Surface Color, Foam, Rim and Wave parameters, refined through the same Inspector-driven, test-heavy iteration loop." },
+      { t:"Beaker Liquid System", d:"Wrote a BeakerLiquid script that drives the fillAmount property through Material Property Blocks, clamped between 0 and 1, with additional scripts able to modify fill level live during an experiment." },
+      { t:"Test Tube Liquid", d:"Solved a center-pivot origin problem specific to test tubes — introduced pivot corrections and object-height calculations, then debugged scaling issues until liquid placement read correctly at every fill level." }
+    ],
+    challenges: [
+      { p:"Transparent rendering & shader clipping", s:"Tuned Fresnel and alpha-blend settings and render order to remove clipping artifacts on the glass shader." },
+      { p:"Incorrect fill origin", s:"Added Object Height and Remap nodes to correctly map fill amount against world position instead of a fixed local origin." },
+      { p:"Liquid escaping tilted containers", s:"Added tilt compensation so the liquid surface keeps reading as horizontal no matter how the container is rotated during pouring." },
+      { p:"Scaling inconsistencies across equipment", s:"Calibrated fill-amount and pivot handling per object type — separately for beakers and test tubes — to make the system reusable across different glassware without per-object hacks." },
+      { p:"Maintaining VR performance", s:"Chose and stuck with the shader-based liquid approach over full fluid physics, trading a degree of realism for stable VR frame rate — later logged as a deliberate scope decision rather than a limitation." }
+    ]
+  },
+  {
+    id: "sharika",
+    num: "04",
+    sym: "SK",
+    name: "Sharika",
+    reg: "Effects & Project Organization Track",
+    role: "Particle Systems & Audio",
+    color: "c-sharika",
+    stack: ["Unity","C#","Particle System","Git","Visual Studio"],
+    stats: [ {v:"7", l:"System Modules"}, {v:"2", l:"Particle Effects"}, {v:"3", l:"Challenges Resolved"} ],
+    quote: "\u201cVirtual laboratories can effectively support chemistry education by providing safe, interactive and visually engaging experiments.\u201d",
+    work: [
+      { t:"Bunsen Burner Flame", d:"Built a realistic flame entirely with Unity's built-in Particle System — no external assets. Tuned emission rate, particle lifetime, velocity, colour-over-lifetime and size-over-lifetime until the flame held together convincingly at VR viewing distance." },
+      { t:"Chemical Reaction Bubbles", d:"Created a water-bubble particle effect to represent chemical reactions in progress, using upward particle emission with varied size and lifetime to mimic gas evolution rising through liquid." },
+      { t:"Powder Representation", d:"Implemented a visual representation for powdered chemicals used in experiments, giving solid reagents a distinct look from liquids." },
+      { t:"Audio Integration", d:"Sourced downloaded audio clips and synchronized them with experiment events, so key actions had matching sound feedback." },
+      { t:"Laboratory Environment & Hierarchy", d:"Designed the laboratory environment layout and organized the Unity project hierarchy — sorting scenes, prefabs and assets into a structure the rest of the team could work in." },
+      { t:"Project Cleanup", d:"Removed unnecessary and unused assets, optimizing folder structure across the shared project to keep it lightweight and easy to navigate." },
+      { t:"Testing & Optimization", d:"Verified scene loading, validated particle effects, checked audio synchronization and user interaction, then ran performance testing after cleanup and regression testing after every new feature landed." }
+    ],
+    challenges: [
+      { p:"Creating realistic flames", s:"Early flame attempts looked flat or artificial. Fine-tuned particle lifetime, shape, emission rate and colour gradients over multiple passes until the flame read as convincing fire rather than a generic particle burst." },
+      { p:"Simulating rising bubbles", s:"Static or uniform bubbles didn't sell the idea of a reaction happening. Used randomized particle velocity, size variation and continuous emission to mimic natural, uneven gas evolution." },
+      { p:"Project organization at scale", s:"A shared, growing Unity project had accumulated redundant assets and an inconsistent folder structure. Cleaned up unused files and enforced a consistent hierarchy the whole team could rely on, improving both performance and collaboration." }
+    ]
+  }
+];
+
+const tilesEl = document.getElementById('tiles');
+
+const accentHex = {
+  "c-jiten": "#ff8a3d",
+  "c-abhiram": "#ff6f9c",
+  "c-satwika": "#2af0d0",
+  "c-sharika": "#c6a6ff"
+};
+
+function renderWork(items){
+  return items.map(w => `<div class="work-item"><b>${w.t}.</b> ${w.d}</div>`).join('');
+}
+function renderChal(items){
+  return items.map(c => `<div class="chal-item"><b>${c.p}</b><span class="sol"><b>Solution</b><br>${c.s}</span></div>`).join('');
+}
+function renderStats(stats, accent){
+  return stats.map(s => `<div class="stat"><div class="v" style="color:${accent}">${s.v}</div><div class="l">${s.l}</div></div>`).join('');
+}
+
+members.forEach(m => {
+  const tile = document.createElement('button');
+  tile.className = `tile ${m.color}`;
+  tile.dataset.open = "false";
+  tile.innerHTML = `
+    <span class="plus">+</span>
+    <div class="num">${m.num}</div>
+    <div class="sym">${m.sym}</div>
+    <div class="full-name">${m.name}</div>
+    <div class="track">${m.role}</div>
+  `;
+
+  const accent = accentHex[m.color];
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.innerHTML = `
+    <div class="panel-inner">
+      <div class="panel-head">
+        <div>
+          <h3>${m.name}</h3>
+          <div class="role">${m.reg} · ${m.role}</div>
+        </div>
+        <div class="stack-badges">${m.stack.map(s=>`<span class="badge" style="--badge-c:${accent}">${s}</span>`).join('')}</div>
+      </div>
+      <div class="stat-strip">${renderStats(m.stats, accent)}</div>
+      <p class="quote-line" style="border-left-color:${accent}">${m.quote}</p>
+      <div class="cols">
+        <div class="col work" style="--work-c:${accent}">
+          <h4 style="color:${accent}">Contributions</h4>
+          ${renderWork(m.work)}
+        </div>
+        <div class="col chal">
+          <h4>Challenges &amp; Solutions</h4>
+          ${renderChal(m.challenges)}
+        </div>
+      </div>
+    </div>
+  `;
+
+  tile.addEventListener('click', () => {
+    const isOpen = tile.dataset.open === "true";
+    // close all
+    document.querySelectorAll('.tile').forEach(t => t.dataset.open = "false");
+    document.querySelectorAll('.panel').forEach(p => p.style.maxHeight = null);
+    if(!isOpen){
+      tile.dataset.open = "true";
+      panel.style.maxHeight = panel.scrollHeight + "px";
+      setTimeout(()=> tile.scrollIntoView({behavior:'smooth', block:'nearest'}), 80);
+    }
+  });
+
+  tilesEl.appendChild(tile);
+  tilesEl.appendChild(panel);
+});
+
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.tile[data-open="true"]').forEach(t=>{
+    const p = t.nextElementSibling;
+    p.style.maxHeight = p.scrollHeight + "px";
+  });
+});
+</script>
+</body>
+</html>
